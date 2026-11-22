@@ -58,13 +58,18 @@ export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 source <(carapace _carapace)
 
+# Ensure that .bin (cli-tools, etc.) are on path
+export PATH="$HOME/.bin/$PATH"
+
 # Add JBang to environment
 alias j!=jbang
-export PATH="$HOME/.jbang/bin:$PATH"
+export PATH="$HOME/.jbang/bin::$PATH"
 
 # Ensure JAVA_HOME is set for asdf-java
-source ~/.asdf/plugins/java/set-java-home.zsh
+source $HOME/.asdf/plugins/java/set-java-home.zsh
 
+# Ensure GoLang variables are set for asdf-golang
+source ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
 
 # bun completions
 [ -s "/Users/askarby/.bun/_bun" ] && source "/Users/askarby/.bun/_bun"
