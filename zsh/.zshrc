@@ -49,21 +49,15 @@ if [ -d $DEVICE_CFG_HOME ]; then
   fi
 fi
 
-
 # Add FZF Git
 source $HOME/.config/zsh/fzf-git.sh
 
-# Add carapace
-export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
-zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace _carapace)
-
 # Ensure that .bin (cli-tools, etc.) are on path
-export PATH="$HOME/.bin/$PATH"
+export PATH="$HOME/.bin:/$PATH"
 
 # Add JBang to environment
 alias j!=jbang
-export PATH="$HOME/.jbang/bin::$PATH"
+export PATH="$HOME/.jbang/bin:$PATH"
 
 # Ensure JAVA_HOME is set for asdf-java
 source $HOME/.asdf/plugins/java/set-java-home.zsh
@@ -78,18 +72,10 @@ source ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# flutter
-export FLUTTER_HOME="/Users/askarby/tools/flutter"
-export PATH="$FLUTTER_HOME/bin:$PATH"
-
 # ruby
 export RUBY_HOME="/opt/homebrew/opt/ruby"
 export PATH="$RUBY_HOME/bin:$PATH"
 
-# android
-export ANDROID_HOME="/Users/askarby/Library/Android/sdk"
-
-# Added by LM Studio CLI (lms)
+# LM Studio
 export PATH="$PATH:/Users/askarby/.lmstudio/bin"
-# End of LM Studio CLI section
 
